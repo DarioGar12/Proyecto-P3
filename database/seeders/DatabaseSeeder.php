@@ -1,4 +1,4 @@
-<?pphp artisan servehp
+<?php
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
