@@ -1,50 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>@yield('title', 'Sistema')</title>
-    @vite(['resources/css/app.css',
-    'resources/js/app.js'])
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body>
-    <header>
-        <h1>Nombre del sistema</h1>
 
-        @guest<a href="{{ route('login') }}">Iniciar sesion</a>
+<header class="header">
 
-        <a href="{{ route('register') }}">Registrarse</a>
+    <div class="header-content">
 
-        @endguest
+        <a href="{{ route('home') }}" class="brand">
+            Proyecto P3
+        </a>
 
-        @auth
-            @if (auth()->user()->role === 'admin')
-            <nav> 
-                <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-                <a href="{{ route('admin.productos.index') }}">Productos</a>
-            </nav>
+        <nav class="navigation">
 
-            @elseif (auth()->user()->role === 'cliente')
-            <nav>
-                <a href="{{ route('cliente.dashboard') }}">Dashboard</a>
-                <a href="{{ route('cliente.solicitudes.index') }}">Mis solicitudes</a>
-            </nav>
-            @endif
+            @guest
+                <a href="{{ route('home') }}">Inicio</a>
+                <a href="{{ route('login') }}">Iniciar sesión</a>
+                <a href="{{ route('register') }}">Registrarse</a>
+            @endguest
 
-            <form method="POST" action="{{ route('logout') }}">@csrf
-                <button type="submit">Cerrar sesion</button>
-            </form>
+            @auth
 
-        @endauth
-    </header>
+                @if(auth()->user()->role === 'admin')
 
-    <main>
-        @yield('content')
-    </main>
-    
-    <footer>
-        <p>Proyecto Individual - Lenguaje de Programacion III</p>
-    </footer>
-    
+                    <a href="{{ route('admin.dashboard') }}">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ route('admin.productos.index') }}">
+                        Productos
+                    </a>
+
+                @elseif(auth()->user()->role === 'cliente')
+
+                    <a href="{{ route('cliente.dashboard') }}">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ route('cliente.solicitudes.index') }}">
+                        Mis solicitudes
+                    </a>
+
+                @endif
+
+                <span class="user-name">
+                    {{ auth()->user()->name }}
+                </span>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="logout-button">
+                        Cerrar sesión
+                    </button>
+                </form>
+
+            @endauth
+
+        </nav>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    @if(session('success'))
+        <div class="success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @yield('content')
+
+</main>
+
+<footer class="footer">
+
+    <p>Proyecto P3 - Lenguaje de Programación III</p>
+
+    <p>Todos los derechos reservados.</p>
+
+</footer>
+
 </body>
 </html>
