@@ -35,7 +35,7 @@
             <p class="error">{{ $message }}</p>
         @enderror
 
-        <button type="submit">Validar formulario</button>
+        <button type="submit">Guardar producto</button>
 
     </form>
 

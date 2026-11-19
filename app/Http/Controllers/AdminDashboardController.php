@@ -2,58 +2,45 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Producto;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class AdminDashboardController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         return view('admin.dashboard');
     }
 
-    // Mostrar productos de ejemplo
-    public function productos()
+    public function productos(): View
     {
-        $productos = [
-            [
-                'id' => 1,
-                'nombre' => 'Laptop Lenovo',
-                'precio' => 2500,
-                'estado' => 'Disponible',
-            ],
-            [
-                'id' => 2,
-                'nombre' => 'Mouse Logitech',
-                'precio' => 80,
-                'estado' => 'Disponible',
-            ],
-            [
-                'id' => 3,
-                'nombre' => 'Teclado Mecánico',
-                'precio' => 150,
-                'estado' => 'Agotado',
-            ],
-        ];
+        $productos = Producto::query()->latest()->paginate(10);
 
         return view('admin.productos.index', compact('productos'));
     }
 
-    public function crearProducto()
+    public function crearProducto(): View
     {
         return view('admin.productos.create');
     }
 
-    public function guardarProducto(Request $request)
+    public function guardarProducto(Request $request): RedirectResponse
     {
-        $request->validate([
+        $datos = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
             'precio' => ['required', 'numeric', 'min:0'],
-            'descripcion' => ['required', 'string'],
+            'descripcion' => ['required', 'string', 'max:2000'],
         ]);
 
-        return back()->with(
-            'success',
-            'Formulario validado correctamente. No se guardaron datos.'
-        );
+        Producto::create([
+            ...$datos,
+            'estado' => 'Disponible',
+        ]);
+
+        return redirect()
+            ->route('admin.productos.index')
+            ->with('success', 'Producto registrado correctamente.');
     }
 }

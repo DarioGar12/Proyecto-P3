@@ -23,18 +23,25 @@
 
     <tbody>
 
-        @foreach($productos as $producto)
+        @forelse($productos as $producto)
 
             <tr>
-                <td>{{ $producto['id'] }}</td>
-                <td>{{ $producto['nombre'] }}</td>
-                <td>S/ {{ number_format($producto['precio'], 2) }}</td>
-                <td>{{ $producto['estado'] }}</td>
+                <td>{{ $producto->id }}</td>
+                <td>{{ $producto->nombre }}</td>
+                <td>S/ {{ number_format((float) $producto->precio, 2) }}</td>
+                <td>{{ $producto->estado }}</td>
             </tr>
 
-        @endforeach
+        @empty
+            <tr>
+                <td colspan="4">No hay productos registrados.</td>
+            </tr>
+        @endforelse
 
     </tbody>
 </table>
+<div class="pagination">
+    {{ $productos->links() }}
+</div>
 
 @endsection
