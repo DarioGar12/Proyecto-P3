@@ -1,20 +1,13 @@
 
 <?php
 
-<<<<<<< HEAD
-=======
 use App\Http\Controllers\Admin\SolicitudController as AdminSolicitudController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Cliente\DashboardController as ClienteDashboardController;
 use App\Http\Controllers\Cliente\SolicitudController;
 use App\Http\Controllers\DashboardController;
->>>>>>> 73a7ab8 (Avance final de funcionalidades de productos y solicitudes)
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\AdminDashboardController;
-use App\Http\Controllers\ClienteDashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -97,15 +90,15 @@ Route::middleware(['auth', 'role:cliente'])
         )->name('dashboard');
 
         Route::get('/solicitudes',
-            [ClienteDashboardController::class, 'solicitudes']
+            [SolicitudController::class, 'index']
         )->name('solicitudes.index');
 
         Route::get('/solicitudes/crear',
-            [ClienteDashboardController::class, 'crearSolicitud']
+            [SolicitudController::class, 'create']
         )->name('solicitudes.create');
 
         Route::post('/solicitudes',
-            [ClienteDashboardController::class, 'guardarSolicitud']
+            [SolicitudController::class, 'store']
         )->name('solicitudes.store');
 
     });

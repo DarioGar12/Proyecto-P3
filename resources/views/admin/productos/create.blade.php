@@ -48,9 +48,6 @@
             <p class="error">{{ $message }}</p>
         @enderror
 
-<<<<<<< HEAD
-        <button type="submit">Validar formulario</button>
-=======
         @if($isEditing)
             <label for="estado">Estado</label>
             <select name="estado" id="estado" required>
@@ -70,7 +67,6 @@
             {{ $isEditing ? 'Guardar cambios' : 'Guardar producto' }}
             <span aria-hidden="true">→</span>
         </button>
->>>>>>> 73a7ab8 (Avance final de funcionalidades de productos y solicitudes)
 
     </form>
 

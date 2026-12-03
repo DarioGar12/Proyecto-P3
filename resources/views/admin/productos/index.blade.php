@@ -32,21 +32,6 @@
 
             <tbody>
 
-<<<<<<< HEAD
-        @foreach($productos as $producto)
-
-            <tr>
-                <td>{{ $producto['id'] }}</td>
-                <td>{{ $producto['nombre'] }}</td>
-                <td>S/ {{ number_format($producto['precio'], 2) }}</td>
-                <td>{{ $producto['estado'] }}</td>
-            </tr>
-
-        @endforeach
-
-    </tbody>
-</table>
-=======
                 @forelse($productos as $producto)
 
                     <tr>
@@ -88,6 +73,5 @@
 <div class="pagination">
     {{ $productos->links() }}
 </div>
->>>>>>> 73a7ab8 (Avance final de funcionalidades de productos y solicitudes)
 
 @endsection

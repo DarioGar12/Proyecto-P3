@@ -32,18 +32,6 @@
 
             <tbody>
 
-<<<<<<< HEAD
-        @foreach($solicitudes as $solicitud)
-
-            <tr>
-                <td>{{ $solicitud['id'] }}</td>
-                <td>{{ $solicitud['asunto'] }}</td>
-                <td>{{ $solicitud['fecha'] }}</td>
-                <td>{{ $solicitud['estado'] }}</td>
-            </tr>
-
-        @endforeach
-=======
                 @forelse($solicitudes as $solicitud)
 
                     <tr>
@@ -62,12 +50,15 @@
                         <td colspan="4" class="table-empty">Aún no tienes solicitudes. Cuando registres una, aparecerá aquí.</td>
                     </tr>
                 @endforelse
->>>>>>> 73a7ab8 (Avance final de funcionalidades de productos y solicitudes)
 
             </tbody>
 
         </table>
     </div>
+</div>
+
+<div class="pagination">
+    {{ $solicitudes->links() }}
 </div>
 
 @endsection

@@ -20,30 +20,27 @@
     <form method="POST" action="{{ route('cliente.solicitudes.store') }}">
         @csrf
 
-        <label>Asunto</label>
+        <label for="asunto">Asunto</label>
 
-        <input type="text" name="asunto"
-            value="{{ old('asunto') }}">
+        <input id="asunto" type="text" name="asunto" maxlength="120"
+            value="{{ old('asunto') }}" required>
 
         @error('asunto')
             <p class="error">{{ $message }}</p>
         @enderror
 
-        <label>Descripción</label>
+        <label for="descripcion">Descripción</label>
 
-        <textarea name="descripcion">{{ old('descripcion') }}</textarea>
+        <textarea id="descripcion" name="descripcion" maxlength="2000"
+            required>{{ old('descripcion') }}</textarea>
 
         @error('descripcion')
             <p class="error">{{ $message }}</p>
         @enderror
 
-<<<<<<< HEAD
-        <button type="submit">Validar solicitud</button>
-=======
         <button type="submit" class="button button-full">
             Enviar solicitud <span aria-hidden="true">→</span>
         </button>
->>>>>>> 73a7ab8 (Avance final de funcionalidades de productos y solicitudes)
 
     </form>
 
