@@ -5,44 +5,60 @@
 
 @section('content')
 
-<h2>Mis solicitudes</h2>
+<div class="page-heading page-heading-row">
+    <div>
+        <span class="eyebrow">SEGUIMIENTO</span>
+        <h2>Mis solicitudes</h2>
+        <p>Consulta tus solicitudes y revisa su estado actual.</p>
+    </div>
 
-<a href="{{ route('cliente.solicitudes.create') }}" class="button">
-    Nueva solicitud
-</a>
+    <a href="{{ route('cliente.solicitudes.create') }}" class="button">
+        <span aria-hidden="true">＋</span> Nueva solicitud
+    </a>
+</div>
 
-<table>
+<div class="table-card">
+    <div class="table-scroll">
+        <table class="data-table">
 
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Asunto</th>
-            <th>Fecha</th>
-            <th>Estado</th>
-        </tr>
-    </thead>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Asunto</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
 
-    <tbody>
+            <tbody>
 
-        @forelse($solicitudes as $solicitud)
+                @forelse($solicitudes as $solicitud)
 
-            <tr>
-                <td>{{ $solicitud->id }}</td>
-                <td>{{ $solicitud->asunto }}</td>
-                <td>{{ $solicitud->created_at->format('d/m/Y') }}</td>
-                <td>{{ ucfirst($solicitud->estado) }}</td>
-            </tr>
+                    <tr>
+                        <td class="table-id">#{{ $solicitud->id }}</td>
+                        <td class="table-primary">{{ $solicitud->asunto }}</td>
+                        <td class="table-secondary">{{ $solicitud->created_at->format('d/m/Y') }}</td>
+                        <td>
+                            <span class="status-badge status-{{ str_replace('_', '-', $solicitud->estado) }}">
+                                <span class="status-dot"></span>{{ ucfirst(str_replace('_', ' ', $solicitud->estado)) }}
+                            </span>
+                        </td>
+                    </tr>
 
-        @empty
-            <tr>
-                <td colspan="4">Aún no tienes solicitudes registradas.</td>
-            </tr>
-        @endforelse
+                @empty
+                    <tr>
+                        <td colspan="4" class="table-empty">Aún no tienes solicitudes. Cuando registres una, aparecerá aquí.</td>
+                    </tr>
+                @endforelse
 
-    </tbody>
+            </tbody>
 
-</table>
+        </table>
+    </div>
+</div>
 
-{{ $solicitudes->links() }}
+<div class="pagination">
+    {{ $solicitudes->links() }}
+</div>
 
 @endsection

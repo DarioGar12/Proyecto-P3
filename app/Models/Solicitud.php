@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\SolicitudFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Solicitud extends Model
 {
-    /** @use HasFactory<\Database\Factories\SolicitudFactory> */
+    public const ESTADOS = ['pendiente', 'en_proceso', 'resuelta'];
+
+    /** @use HasFactory<SolicitudFactory> */
     use HasFactory;
 
     protected $table = 'solicitudes';

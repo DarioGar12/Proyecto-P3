@@ -5,9 +5,17 @@
 
 @section('content')
 
-<h2>Crear nueva solicitud</h2>
+<div class="page-heading">
+    <span class="eyebrow">NUEVO REGISTRO</span>
+    <h2>Crear una solicitud</h2>
+    <p>Describe brevemente lo que necesitas. Podrás consultar el avance desde tu panel.</p>
+</div>
 
 <div class="form-container">
+    <div class="form-heading">
+        <span class="form-kicker">DETALLES DE LA SOLICITUD</span>
+        <h3>Cuéntanos cómo podemos ayudarte</h3>
+    </div>
 
     <form method="POST" action="{{ route('cliente.solicitudes.store') }}">
         @csrf
@@ -30,7 +38,9 @@
             <p class="error">{{ $message }}</p>
         @enderror
 
-        <button type="submit">Enviar solicitud</button>
+        <button type="submit" class="button button-full">
+            Enviar solicitud <span aria-hidden="true">→</span>
+        </button>
 
     </form>
 

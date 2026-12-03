@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Solicitud;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SolicitudSeeder extends Seeder

@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Admin\SolicitudController as AdminSolicitudController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Cliente\DashboardController as ClienteDashboardController;
@@ -56,6 +57,26 @@ Route::middleware(['auth', 'role:admin'])
         Route::post('/productos',
             [AdminDashboardController::class, 'guardarProducto']
         )->name('productos.store');
+
+        Route::get('/productos/{producto}/editar',
+            [AdminDashboardController::class, 'editarProducto']
+        )->name('productos.edit');
+
+        Route::put('/productos/{producto}',
+            [AdminDashboardController::class, 'actualizarProducto']
+        )->name('productos.update');
+
+        Route::delete('/productos/{producto}',
+            [AdminDashboardController::class, 'eliminarProducto']
+        )->name('productos.destroy');
+
+        Route::get('/solicitudes',
+            [AdminSolicitudController::class, 'index']
+        )->name('solicitudes.index');
+
+        Route::patch('/solicitudes/{solicitud}',
+            [AdminSolicitudController::class, 'update']
+        )->name('solicitudes.update');
 
     });
 

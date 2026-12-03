@@ -50,6 +50,8 @@ class ClienteSolicitudesTest extends TestCase
         $this->actingAs($cliente)
             ->get(route('cliente.solicitudes.index'))
             ->assertOk()
+            ->assertSee('Cliente')
+            ->assertSee('Cerrar sesión')
             ->assertSee('Solicitud propia')
             ->assertDontSee('Solicitud privada de otra persona');
     }

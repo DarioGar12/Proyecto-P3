@@ -17,55 +17,68 @@
     <div class="header-content">
 
         <a href="{{ route('home') }}" class="brand">
-            Proyecto P3
+            <span class="brand-mark">P3</span>
+            <span class="brand-copy">
+                <strong>Proyecto P3</strong>
+                <small>Plataforma de gestión</small>
+            </span>
         </a>
 
-        <nav class="navigation">
+        <nav class="navigation" aria-label="Navegación principal">
 
             @guest
-                <a href="{{ route('home') }}">Inicio</a>
-                <a href="{{ route('login') }}">Iniciar sesión</a>
-                <a href="{{ route('register') }}">Registrarse</a>
+                <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Inicio</a>
+                <a class="{{ request()->routeIs('login*') ? 'active' : '' }}" href="{{ route('login') }}">Iniciar sesión</a>
+                <a class="{{ request()->routeIs('register*') ? 'active' : '' }}" href="{{ route('register') }}">Registrarse</a>
             @endguest
 
             @auth
 
                 @if(auth()->user()->role === 'admin')
 
-                    <a href="{{ route('admin.dashboard') }}">
+                    <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
                         Dashboard
                     </a>
 
-                    <a href="{{ route('admin.productos.index') }}">
+                    <a class="{{ request()->routeIs('admin.productos.*') ? 'active' : '' }}" href="{{ route('admin.productos.index') }}">
                         Productos
+                    </a>
+
+                    <a class="{{ request()->routeIs('admin.solicitudes.*') ? 'active' : '' }}" href="{{ route('admin.solicitudes.index') }}">
+                        Solicitudes
                     </a>
 
                 @elseif(auth()->user()->role === 'cliente')
 
-                    <a href="{{ route('cliente.dashboard') }}">
+                    <a class="{{ request()->routeIs('cliente.dashboard') ? 'active' : '' }}" href="{{ route('cliente.dashboard') }}">
                         Dashboard
                     </a>
 
-                    <a href="{{ route('cliente.solicitudes.index') }}">
+                    <a class="{{ request()->routeIs('cliente.solicitudes.*') ? 'active' : '' }}" href="{{ route('cliente.solicitudes.index') }}">
                         Mis solicitudes
                     </a>
 
                 @endif
 
-                <span class="user-name">
-                    {{ auth()->user()->name }}
-                </span>
-
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="logout-button">
-                        Cerrar sesión
-                    </button>
-                </form>
-
             @endauth
 
         </nav>
+
+        @auth
+            <div class="account-actions">
+                <div class="account-info">
+                    <span class="account-name">{{ auth()->user()->name }}</span>
+                    <span class="account-role {{ auth()->user()->role === 'admin' ? 'role-admin' : 'role-client' }}">
+                        {{ auth()->user()->role === 'admin' ? 'Administrador' : 'Cliente' }}
+                    </span>
+                </div>
+
+                <form class="nav-logout" method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="logout-button">Cerrar sesión</button>
+                </form>
+            </div>
+        @endauth
 
     </div>
 
@@ -74,8 +87,15 @@
 <main class="container">
 
     @if(session('success'))
-        <div class="success">
+        <div class="alert alert-success" role="status">
+            <span class="alert-icon" aria-hidden="true">✓</span>
             {{ session('success') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-error" role="alert">
+            Revisa los campos marcados e inténtalo de nuevo.
         </div>
     @endif
 
@@ -84,11 +104,10 @@
 </main>
 
 <footer class="footer">
-
-    <p>Proyecto P3 - Lenguaje de Programación III</p>
-
-    <p>Todos los derechos reservados.</p>
-
+    <div class="footer-content">
+        <span>Proyecto P3 <span class="footer-divider">·</span> Lenguaje de Programación III</span>
+        <span>Gestión clara, trabajo organizado.</span>
+    </div>
 </footer>
 
 </body>

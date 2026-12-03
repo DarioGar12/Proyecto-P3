@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Producto extends Model
 {
+    public const ESTADOS = ['Disponible', 'Agotado'];
+
     /** @use HasFactory<ProductoFactory> */
     use HasFactory;
 

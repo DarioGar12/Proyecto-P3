@@ -9,17 +9,11 @@ use Illuminate\View\View;
 
 class SolicitudController extends Controller
 {
-    /**
-     * Show the request form.
-     */
     public function create(): View
     {
         return view('cliente.solicitudes.create');
     }
 
-    /**
-     * Show only the authenticated client's requests.
-     */
     public function index(Request $request): View
     {
         $solicitudes = $request->user()
@@ -30,9 +24,6 @@ class SolicitudController extends Controller
         return view('cliente.solicitudes.index', compact('solicitudes'));
     }
 
-    /**
-     * Validate and store a request for the authenticated client.
-     */
     public function store(Request $request): RedirectResponse
     {
         $datos = $request->validate([
