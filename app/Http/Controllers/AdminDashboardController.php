@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+<<<<<<< HEAD
+=======
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+>>>>>>> 73a7ab8 (Avance final de funcionalidades de productos y solicitudes)
 
 class AdminDashboardController extends Controller
 {
@@ -40,7 +45,18 @@ class AdminDashboardController extends Controller
 
     public function crearProducto()
     {
-        return view('admin.productos.create');
+        return view('admin.productos.create', [
+            'producto' => new Producto,
+            'estados' => Producto::ESTADOS,
+        ]);
+    }
+
+    public function editarProducto(Producto $producto): View
+    {
+        return view('admin.productos.create', [
+            'producto' => $producto,
+            'estados' => Producto::ESTADOS,
+        ]);
     }
 
     public function guardarProducto(Request $request)
@@ -55,5 +71,30 @@ class AdminDashboardController extends Controller
             'success',
             'Formulario validado correctamente. No se guardaron datos.'
         );
+    }
+
+    public function actualizarProducto(Request $request, Producto $producto): RedirectResponse
+    {
+        $datos = $request->validate([
+            'nombre' => ['required', 'string', 'max:255'],
+            'precio' => ['required', 'numeric', 'min:0'],
+            'descripcion' => ['required', 'string', 'max:2000'],
+            'estado' => ['required', Rule::in(Producto::ESTADOS)],
+        ]);
+
+        $producto->update($datos);
+
+        return redirect()
+            ->route('admin.productos.index')
+            ->with('success', 'Producto actualizado correctamente.');
+    }
+
+    public function eliminarProducto(Producto $producto): RedirectResponse
+    {
+        $producto->delete();
+
+        return redirect()
+            ->route('admin.productos.index')
+            ->with('success', 'Producto eliminado correctamente.');
     }
 }
