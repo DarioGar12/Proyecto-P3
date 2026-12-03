@@ -42,7 +42,7 @@ class AdminDashboardController extends Controller
     {
         $datos = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
-            'precio' => ['required', 'numeric', 'min:0'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
             'descripcion' => ['required', 'string', 'max:2000'],
         ]);
 
@@ -60,7 +60,7 @@ class AdminDashboardController extends Controller
     {
         $datos = $request->validate([
             'nombre' => ['required', 'string', 'max:255'],
-            'precio' => ['required', 'numeric', 'min:0'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
             'descripcion' => ['required', 'string', 'max:2000'],
             'estado' => ['required', Rule::in(Producto::ESTADOS)],
         ]);

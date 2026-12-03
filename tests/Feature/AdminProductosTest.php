@@ -56,6 +56,25 @@ class AdminProductosTest extends TestCase
         $this->assertDatabaseCount('productos', 0);
     }
 
+    public function test_product_price_must_fit_the_database_precision_and_scale(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        foreach (['100000000.00', '1.999'] as $precio) {
+            $this->actingAs($admin)
+                ->from(route('admin.productos.create'))
+                ->post(route('admin.productos.store'), [
+                    'nombre' => 'Producto de prueba',
+                    'precio' => $precio,
+                    'descripcion' => 'Descripción de prueba.',
+                ])
+                ->assertRedirect(route('admin.productos.create'))
+                ->assertSessionHasErrors('precio');
+        }
+
+        $this->assertDatabaseCount('productos', 0);
+    }
+
     public function test_a_client_cannot_access_admin_products(): void
     {
         $cliente = User::factory()->create(['role' => 'cliente']);

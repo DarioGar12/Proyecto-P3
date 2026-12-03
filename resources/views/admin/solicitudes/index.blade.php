@@ -10,6 +10,10 @@
     <p>Revisa los detalles y mantén actualizado el estado de cada solicitud.</p>
 </div>
 
+@error('estado')
+    <p class="error">{{ $message }}</p>
+@enderror
+
 <div class="table-card">
     <div class="table-scroll">
         <table class="data-table request-table">
@@ -57,10 +61,6 @@
                                 </select>
 
                                 <button type="submit" class="button-small">Guardar</button>
-
-                                @error('estado')
-                                    <p class="error">{{ $message }}</p>
-                                @enderror
                             </form>
                         </td>
                     </tr>

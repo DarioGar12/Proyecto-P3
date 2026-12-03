@@ -35,7 +35,8 @@
 
         <label for="precio">Precio</label>
         <input type="number" name="precio"
-            id="precio" step="0.01" min="0" value="{{ old('precio', $producto->precio) }}" required>
+            id="precio" step="0.01" min="0" max="99999999.99"
+            value="{{ old('precio', $producto->precio) }}" required>
 
         @error('precio')
             <p class="error">{{ $message }}</p>

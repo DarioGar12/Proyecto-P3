@@ -51,19 +51,24 @@ class AdminSolicitudesTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $solicitud = Solicitud::factory()->create(['estado' => 'pendiente']);
+        Solicitud::factory()->create();
 
-        $this->actingAs($admin)
+        $response = $this->actingAs($admin)
             ->from(route('admin.solicitudes.index'))
+            ->followingRedirects()
             ->patch(route('admin.solicitudes.update', $solicitud), [
                 'estado' => 'cerrada',
-            ])
-            ->assertRedirect(route('admin.solicitudes.index'))
-            ->assertSessionHasErrors('estado');
+            ]);
+
+        $response->assertOk();
 
         $this->assertDatabaseHas('solicitudes', [
             'id' => $solicitud->id,
             'estado' => 'pendiente',
         ]);
+
+        $response->assertSeeText('estado');
+        $this->assertSame(1, substr_count($response->getContent(), '<p class="error">'));
     }
 
     public function test_a_client_cannot_access_admin_request_management(): void
